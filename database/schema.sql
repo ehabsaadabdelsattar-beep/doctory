@@ -122,6 +122,7 @@ CREATE TABLE IF NOT EXISTS specialties (
 CREATE TABLE IF NOT EXISTS doctors (
     id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id             UUID UNIQUE NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    display_name        TEXT NOT NULL DEFAULT '',
     specialty_id        UUID NOT NULL REFERENCES specialties(id),
     title               TEXT NOT NULL, -- أخصائي، استشاري، أستاذ دكتور
     license_number      TEXT,

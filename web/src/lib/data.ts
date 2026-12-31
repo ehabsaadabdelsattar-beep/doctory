@@ -20,8 +20,7 @@ export async function fetchDoctorsAndClinics(): Promise<{
       id, name, address, lat, lng, consultation_fee, follow_up_fee, avg_minutes_per_patient, is_active,
       area:areas(name_ar),
       doctor:doctors(
-        id, title, bio, avg_rating, review_count, verification_status,
-        user:users(full_name),
+        id, display_name, title, bio, avg_rating, review_count, verification_status,
         specialty:specialties(name_ar)
       )
     `
@@ -51,7 +50,6 @@ export async function fetchDoctorsAndClinics(): Promise<{
     const areaData = Array.isArray(row.area) ? row.area[0] : row.area;
     if (!docData) continue;
 
-    const userData = Array.isArray(docData.user) ? docData.user[0] : docData.user;
     const specData = Array.isArray(docData.specialty)
       ? docData.specialty[0]
       : docData.specialty;
@@ -59,7 +57,7 @@ export async function fetchDoctorsAndClinics(): Promise<{
     doctors.push({
       id: docData.id,
       clinicId: row.id,
-      name: userData?.full_name || "طبيب دكتوري",
+      name: docData.display_name || "طبيب دكتوري",
       title: docData.title,
       specialty: specData?.name_ar || "عام",
       area: areaData?.name_ar || "القاهرة",
