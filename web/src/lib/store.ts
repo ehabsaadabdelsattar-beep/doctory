@@ -17,7 +17,7 @@ interface DoctoryStore {
 }
 
 const globalForStore = globalThis as unknown as {
-  __doctoryStore?: DoctoryStore;
+  __doctoryStoreV2?: DoctoryStore;
 };
 
 function createInitialStore(): DoctoryStore {
@@ -321,10 +321,10 @@ function createInitialStore(): DoctoryStore {
 }
 
 export function getStore(): DoctoryStore {
-  if (!globalForStore.__doctoryStore) {
-    globalForStore.__doctoryStore = createInitialStore();
+  if (!globalForStore.__doctoryStoreV2) {
+    globalForStore.__doctoryStoreV2 = createInitialStore();
   }
-  return globalForStore.__doctoryStore;
+  return globalForStore.__doctoryStoreV2;
 }
 
 export function issueTicket(

@@ -29,8 +29,8 @@ export default async function DoctorProfilePage({
       doctor={doctor}
       clinic={clinic}
       waitingCount={waitingCount}
-      patientName={store.patient.fullName}
-      familyMembers={store.patient.familyMembers}
+      patientName={store.patient?.fullName ?? "محمد أحمد"}
+      familyMembers={store.patient?.familyMembers ?? []}
     />
   );
 }
