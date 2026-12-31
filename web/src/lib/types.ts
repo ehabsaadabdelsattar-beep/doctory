@@ -7,6 +7,12 @@ export type AppointmentStatus =
   | "cancelled";
 
 export type AppointmentSource = "app" | "walk_in" | "phone";
+export type VisitType = "consultation" | "follow_up";
+
+export interface ClinicSchedule {
+  day: string;
+  hours: string;
+}
 
 export interface VerifiedReview {
   id: string;
@@ -26,14 +32,20 @@ export interface DoctorProfile {
   specialty: string;
   area: string;
   address: string;
+  clinicPhone: string;
+  lat: number;
+  lng: number;
   distanceKm: number;
+  yearsExperience: number;
   consultationFee: number;
   followUpFee: number;
+  followUpDays: number;
   avgMinutesPerPatient: number;
   avgRating: number;
   reviewCount: number;
   availableNow: boolean;
   bio: string;
+  schedules: ClinicSchedule[];
   reviews: VerifiedReview[];
 }
 
@@ -55,9 +67,28 @@ export interface AppointmentRecord {
   patientName: string;
   patientPhone?: string;
   source: AppointmentSource;
+  visitType: VisitType;
+  feeAtBooking: number;
+  paymentStatus: "pay_at_clinic" | "paid_online";
   status: AppointmentStatus;
   qrToken: string;
   isMine: boolean;
   reviewed: boolean;
   createdAt: string;
+}
+
+export interface FamilyMember {
+  id: string;
+  name: string;
+  relation: string;
+  age: number;
+}
+
+export interface PatientAccount {
+  id: string;
+  fullName: string;
+  phone: string;
+  email: string;
+  area: string;
+  familyMembers: FamilyMember[];
 }

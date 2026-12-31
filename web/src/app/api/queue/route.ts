@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { advanceClinicQueue, getStore, issueTicket } from "@/lib/store";
+import {
+  advanceClinicQueue,
+  cancelAppointment,
+  getStore,
+  issueTicket,
+} from "@/lib/store";
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -20,7 +25,8 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { action, clinicId, patientName, appointmentId, source } = body;
+    const { action, clinicId, patientName, appointmentId, source, visitType } =
+      body;
     const store = getStore();
 
     if (action === "book") {
@@ -34,7 +40,8 @@ export async function POST(request: NextRequest) {
         clinicId,
         patientName,
         source || "app",
-        source !== "walk_in" && source !== "phone"
+        source !== "walk_in" && source !== "phone",
+        visitType || "consultation"
       );
       return NextResponse.json({ ticket, clinic: store.clinics[clinicId] });
     }
@@ -47,7 +54,10 @@ export async function POST(request: NextRequest) {
     if (action === "toggle_pause") {
       const clinic = store.clinics[clinicId];
       if (!clinic) {
-        return NextResponse.json({ error: "العيادة غير موجودة" }, { status: 404 });
+        return NextResponse.json(
+          { error: "العيادة غير موجودة" },
+          { status: 404 }
+        );
       }
       clinic.paused = !clinic.paused;
       return NextResponse.json({ clinic });
@@ -56,9 +66,17 @@ export async function POST(request: NextRequest) {
     if (action === "check_in") {
       const appt = store.appointments.find((a) => a.id === appointmentId);
       if (!appt) {
-        return NextResponse.json({ error: "الحجز غير موجود" }, { status: 404 });
+        return NextResponse.json(
+          { error: "الحجز غير موجود" },
+          { status: 404 }
+        );
       }
       appt.status = "checked_in";
+      return NextResponse.json({ appointment: appt });
+    }
+
+    if (action === "cancel") {
+      const appt = cancelAppointment(appointmentId);
       return NextResponse.json({ appointment: appt });
     }
 

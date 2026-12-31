@@ -2,6 +2,13 @@ import { getSupabaseClient } from "./supabase";
 import { getStore } from "./store";
 import type { ClinicQueueSession, DoctorProfile } from "./types";
 
+const DEFAULT_SCHEDULES = [
+  { day: "السبت", hours: "05:00 م – 09:30 م" },
+  { day: "الأحد", hours: "05:00 م – 09:30 م" },
+  { day: "الإثنين", hours: "05:00 م – 09:30 م" },
+  { day: "الأربعاء", hours: "04:00 م – 08:30 م" },
+];
+
 export async function fetchDoctorsAndClinics(): Promise<{
   source: "supabase" | "memory";
   doctors: DoctorProfile[];
@@ -17,10 +24,10 @@ export async function fetchDoctorsAndClinics(): Promise<{
     .from("clinics")
     .select(
       `
-      id, name, address, lat, lng, consultation_fee, follow_up_fee, avg_minutes_per_patient, is_active,
+      id, name, address, phone, lat, lng, consultation_fee, follow_up_fee, follow_up_days, avg_minutes_per_patient, is_active,
       area:areas(name_ar),
       doctor:doctors(
-        id, display_name, title, bio, avg_rating, review_count, verification_status,
+        id, display_name, title, bio, years_experience, avg_rating, review_count, verification_status,
         specialty:specialties(name_ar)
       )
     `
@@ -62,14 +69,20 @@ export async function fetchDoctorsAndClinics(): Promise<{
       specialty: specData?.name_ar || "عام",
       area: areaData?.name_ar || "القاهرة",
       address: row.address,
+      clinicPhone: row.phone || "0220000000",
+      lat: Number(row.lat || 30.0444),
+      lng: Number(row.lng || 31.2357),
       distanceKm: 1.2,
+      yearsExperience: docData.years_experience || 10,
       consultationFee: Number(row.consultation_fee),
       followUpFee: Number(row.follow_up_fee),
+      followUpDays: row.follow_up_days || 14,
       avgMinutesPerPatient: row.avg_minutes_per_patient,
       avgRating: Number(docData.avg_rating || 0),
       reviewCount: docData.review_count || 0,
       availableNow: true,
       bio: docData.bio || "",
+      schedules: DEFAULT_SCHEDULES,
       reviews: [],
     });
 

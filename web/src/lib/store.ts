@@ -3,10 +3,14 @@ import {
   AppointmentSource,
   ClinicQueueSession,
   DoctorProfile,
+  FamilyMember,
+  PatientAccount,
   VerifiedReview,
+  VisitType,
 } from "./types";
 
 interface DoctoryStore {
+  patient: PatientAccount;
   doctors: DoctorProfile[];
   clinics: Record<string, ClinicQueueSession>;
   appointments: AppointmentRecord[];
@@ -18,6 +22,17 @@ const globalForStore = globalThis as unknown as {
 
 function createInitialStore(): DoctoryStore {
   return {
+    patient: {
+      id: "u1",
+      fullName: "محمد أحمد",
+      phone: "01001234567",
+      email: "mohamed@gmail.com",
+      area: "القاهرة — مدينة نصر",
+      familyMembers: [
+        { id: "fm1", name: "أحمد محمود", relation: "الوالد", age: 62 },
+        { id: "fm2", name: "منى عبد الله", relation: "الوالدة", age: 57 },
+      ],
+    },
     doctors: [
       {
         id: "d1",
@@ -27,14 +42,25 @@ function createInitialStore(): DoctoryStore {
         specialty: "باطنة",
         area: "مدينة نصر",
         address: "42 شارع عباس العقاد، الدور الثالث",
+        clinicPhone: "0222740001",
+        lat: 30.0561,
+        lng: 31.3396,
         distanceKm: 0.8,
+        yearsExperience: 10,
         consultationFee: 350,
         followUpFee: 100,
+        followUpDays: 14,
         avgMinutesPerPatient: 12,
         avgRating: 4.8,
         reviewCount: 128,
         availableNow: true,
         bio: "أخصائي الباطنة العامة بخبرة 10 سنوات في علاج أمراض الباطنة والكبد والجهاز الهضمي والسكر والضغط.",
+        schedules: [
+          { day: "السبت", hours: "05:00 م – 09:30 م" },
+          { day: "الأحد", hours: "05:00 م – 09:30 م" },
+          { day: "الإثنين", hours: "05:00 م – 09:30 م" },
+          { day: "الأربعاء", hours: "04:00 م – 08:30 م" },
+        ],
         reviews: [
           {
             id: "r1",
@@ -63,15 +89,25 @@ function createInitialStore(): DoctoryStore {
         title: "استشاري جراحة العظام",
         specialty: "عظام",
         area: "الدقي",
-        address: "18 شارع التحرير، برج الأطباء",
+        address: "18 شارع التحرير، برج الأطباء، الدور الخامس",
+        clinicPhone: "0233360003",
+        lat: 30.0389,
+        lng: 31.2131,
         distanceKm: 2.4,
+        yearsExperience: 14,
         consultationFee: 450,
         followUpFee: 150,
+        followUpDays: 14,
         avgMinutesPerPatient: 15,
         avgRating: 4.7,
         reviewCount: 88,
         availableNow: true,
         bio: "متخصص في إصابات الملاعب، آلام العمود الفقري، ومناظير الركبة والكتف.",
+        schedules: [
+          { day: "السبت", hours: "06:00 م – 10:00 م" },
+          { day: "الثلاثاء", hours: "06:00 م – 10:00 م" },
+          { day: "الخميس", hours: "03:00 م – 07:00 م" },
+        ],
         reviews: [
           {
             id: "r3",
@@ -92,14 +128,24 @@ function createInitialStore(): DoctoryStore {
         specialty: "نساء وتوليد",
         area: "المعادي",
         address: "12 شارع 9، بجوار محطة المعادي",
+        clinicPhone: "0223580002",
+        lat: 29.9602,
+        lng: 31.2569,
         distanceKm: 3.1,
+        yearsExperience: 12,
         consultationFee: 400,
         followUpFee: 120,
+        followUpDays: 14,
         avgMinutesPerPatient: 15,
         avgRating: 4.9,
         reviewCount: 96,
         availableNow: true,
         bio: "استشاري النساء والتوليد ومتابعة الحمل والولادة بدون ألم.",
+        schedules: [
+          { day: "الأحد", hours: "04:00 م – 08:30 م" },
+          { day: "الثلاثاء", hours: "04:00 م – 08:30 م" },
+          { day: "الخميس", hours: "04:00 م – 08:30 م" },
+        ],
         reviews: [
           {
             id: "r4",
@@ -119,15 +165,25 @@ function createInitialStore(): DoctoryStore {
         title: "أخصائي طب وتجميل الأسنان",
         specialty: "أسنان",
         area: "مصر الجديدة",
-        address: "25 شارع الميرغني",
+        address: "25 شارع الميرغني، الدور الثاني",
+        clinicPhone: "0224150004",
+        lat: 30.0866,
+        lng: 31.3225,
         distanceKm: 1.9,
+        yearsExperience: 8,
         consultationFee: 300,
         followUpFee: 0,
+        followUpDays: 7,
         avgMinutesPerPatient: 20,
         avgRating: 4.6,
         reviewCount: 76,
         availableNow: false,
         bio: "علاج الجذور بدون ألم وتركيبات الزيركون وتقويم الأسنان.",
+        schedules: [
+          { day: "السبت", hours: "02:00 م – 07:00 م" },
+          { day: "الإثنين", hours: "02:00 م – 07:00 م" },
+          { day: "الأربعاء", hours: "02:00 م – 07:00 م" },
+        ],
         reviews: [
           {
             id: "r5",
@@ -187,6 +243,9 @@ function createInitialStore(): DoctoryStore {
         queueNumber: 1,
         patientName: "محمود إبراهيم",
         source: "app",
+        visitType: "consultation",
+        feeAtBooking: 350,
+        paymentStatus: "pay_at_clinic",
         status: "completed",
         qrToken: "QR-1001",
         isMine: false,
@@ -200,6 +259,9 @@ function createInitialStore(): DoctoryStore {
         queueNumber: 2,
         patientName: "سلمى طارق",
         source: "walk_in",
+        visitType: "consultation",
+        feeAtBooking: 350,
+        paymentStatus: "pay_at_clinic",
         status: "completed",
         qrToken: "QR-1002",
         isMine: false,
@@ -213,6 +275,9 @@ function createInitialStore(): DoctoryStore {
         queueNumber: 3,
         patientName: "حسام الدين",
         source: "app",
+        visitType: "consultation",
+        feeAtBooking: 350,
+        paymentStatus: "pay_at_clinic",
         status: "in_progress",
         qrToken: "QR-1003",
         isMine: false,
@@ -226,6 +291,9 @@ function createInitialStore(): DoctoryStore {
         queueNumber: 4,
         patientName: "نادية فؤاد",
         source: "phone",
+        visitType: "follow_up",
+        feeAtBooking: 100,
+        paymentStatus: "pay_at_clinic",
         status: "checked_in",
         qrToken: "QR-1004",
         isMine: false,
@@ -239,6 +307,9 @@ function createInitialStore(): DoctoryStore {
         queueNumber: 5,
         patientName: "محمد أحمد",
         source: "app",
+        visitType: "consultation",
+        feeAtBooking: 350,
+        paymentStatus: "pay_at_clinic",
         status: "booked",
         qrToken: "QR-1005",
         isMine: true,
@@ -260,11 +331,13 @@ export function issueTicket(
   clinicId: string,
   patientName: string,
   source: AppointmentSource,
-  isMine: boolean
+  isMine: boolean,
+  visitType: VisitType = "consultation"
 ): AppointmentRecord {
   const store = getStore();
   const clinic = store.clinics[clinicId];
   if (!clinic) throw new Error("العيادة غير موجودة");
+  const doc = store.doctors.find((d) => d.id === clinic.doctorId);
 
   clinic.lastIssuedNumber += 1;
   const ticket: AppointmentRecord = {
@@ -274,6 +347,12 @@ export function issueTicket(
     queueNumber: clinic.lastIssuedNumber,
     patientName,
     source,
+    visitType,
+    feeAtBooking:
+      visitType === "follow_up"
+        ? doc?.followUpFee ?? 0
+        : doc?.consultationFee ?? 0,
+    paymentStatus: "pay_at_clinic",
     status: source === "walk_in" ? "checked_in" : "booked",
     qrToken: `QR-${clinic.lastIssuedNumber}${Math.floor(10 + Math.random() * 89)}`,
     isMine,
@@ -303,6 +382,33 @@ export function advanceClinicQueue(clinicId: string) {
     clinic.currentNumber = next.queueNumber;
   }
   return clinic;
+}
+
+export function cancelAppointment(appointmentId: string) {
+  const store = getStore();
+  const appt = store.appointments.find((a) => a.id === appointmentId);
+  if (!appt) throw new Error("الحجز غير موجود");
+  if (appt.status === "completed") {
+    throw new Error("لا يمكن إلغاء حجز مكتمل");
+  }
+  appt.status = "cancelled";
+  return appt;
+}
+
+export function addFamilyMember(
+  name: string,
+  relation: string,
+  age: number
+): FamilyMember {
+  const store = getStore();
+  const member: FamilyMember = {
+    id: `fm-${Date.now()}`,
+    name,
+    relation,
+    age,
+  };
+  store.patient.familyMembers.push(member);
+  return member;
 }
 
 export function addVerifiedReview(

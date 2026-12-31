@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Cairo } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
@@ -23,7 +24,9 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" className={`${cairo.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-[#F5F7FA] text-[#1F2937] font-sans">
-        <Navbar />
+        <Suspense fallback={<div className="h-16 bg-white border-b border-slate-200" />}>
+          <Navbar />
+        </Suspense>
         <main className="flex-1 w-full max-w-6xl mx-auto px-4 py-6">
           {children}
         </main>
